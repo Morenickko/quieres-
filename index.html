@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Un Verano Contigo 💛</title>
+<style>
+body {
+  margin: 0;
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  background: linear-gradient(45deg, #ff9966, #ff5e62, #ffc371);
+  background-size: 300% 300%;
+  animation: gradient 8s ease infinite;
+  color: white;
+  overflow: hidden;
+}
+
+@keyframes gradient {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.container {
+  position: relative;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+img {
+  width: 250px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 0 25px rgba(255,255,255,0.5);
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+.yes {
+  background: #00ffcc;
+  color: black;
+}
+
+.no {
+  background: #ff3366;
+  color: white;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="content">
+  <img src="foto1.jpg" id="imagen">
+  <h1 id="pregunta">¿Quieres ser mi San Valentín?</h1>
+  <button class="yes" onclick="siguiente()">Sí 💖</button>
+  <button class="no" onclick="alert('Piénsalo otra vez 😏')">No</button>
+</div>
+
+<script>
+let paso = 0;
+
+const preguntas = [
+  {
+    texto: "¿Estás segura? 😳",
+    imagen: "foto2.jpg"
+  },
+  {
+    texto: "¿Completamente segura? 🥺",
+    imagen: "foto3.jpg"
+  },
+  {
+    texto: "Última oportunidad... ¿Sí? 💫",
+    imagen: "foto4.jpg"
+  }
+];
+
+function siguiente() {
+  if (paso < preguntas.length) {
+    document.getElementById("pregunta").innerText = preguntas[paso].texto;
+    document.getElementById("imagen").src = preguntas[paso].imagen;
+    paso++;
+  } else {
+    document.getElementById("content").innerHTML = `
+      <img src="foto.jpg">
+      <h1>Gracias por seguir compartiendo lindos momentos juntitos ❤️</h1>
+    `;
+  }
+}
+</script>
+
+</body>
+</html>
